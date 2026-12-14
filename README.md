@@ -1,42 +1,38 @@
-# Kaveesha Mesith — Professional Portfolio
+# Kaveesha Mesith - My Portfolio
 
-A responsive personal portfolio website built for the TICT2252 System Analysis & Design assignment.
+A simple personal portfolio website for the TICT2252 System Analysis & Design assignment.
 
-## Live website
+## Website
 https://kaveeshamesith1.github.io/Portfolio/
 
-## Repository
+## GitHub
 https://github.com/kaveeshamesith1/Portfolio
 
-## Technologies
-- HTML5
-- CSS3
-- JavaScript
-- Git and GitHub
-- GitHub Pages (GitHub Actions deployment)
+## About
+I am an undergraduate student at the University of Vavuniya. I am interested in programming, cybersecurity and UI/UX design.
 
-## Main sections
-- Home and professional introduction
-- About
+## Website Sections
+- Home
+- About Me
 - Education
-- Technical and soft skills
+- Skills
 - Projects
-- Experience and activities
+- Experience and Activities
+- CV
 - Contact
 
-## Projects presented
-1. POS with AI — retail management application (screenshots included in the repository).
-2. Electrical Shop Management System — C# Windows Forms and SQL CRUD operations.
-3. ATM System Simulator — C and parent-child process communication using pipes.
-4. Bit Byte Burger App UI — Figma UI/UX prototype.
+## Project
+- POS with AI - an Android app for shop sales, products, stock, customer credit details and business reports.
 
-## Run locally
-1. Download or clone this repository.
-2. Open `index.html` in a modern web browser.
-3. Keep the image assets, `style.css`, and `script.js` in the same directory structure.
+## Technologies
+- HTML
+- CSS
+- JavaScript
+- Git and GitHub
+- GitHub Pages
 
-## Deployment
-The workflow in `.github/workflows/pages.yml` deploys the repository to GitHub Pages whenever changes are pushed to `main`.
+## Run the Website
+Download or clone this repository. Open `index.html` in a web browser. Keep the images, `style.css` and `script.js` in the same folder.
 
-## Notes
-Portfolio content should be updated as new academic work, projects, experience, and career achievements are completed. Only publish information and assets that you have permission to share.
+## Note
+This website is a student portfolio. It will be updated with more projects and achievements as they are completed.
