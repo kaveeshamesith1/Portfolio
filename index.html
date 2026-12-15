@@ -163,6 +163,29 @@
         box-sizing: border-box;
       }
     }
+
+    /* WEATHERLIVE PROJECT — scoped styles only */
+    .weatherlive-project-card {
+      max-width: 900px; margin: 32px auto 0; overflow: hidden;
+      border-radius: 22px; border: 1px solid rgba(128,128,128,.2);
+      background: var(--card-bg, rgba(128,128,128,.06));
+    }
+    .weatherlive-project-banner { width:100%; overflow:hidden; background:#0b1b35; }
+    .weatherlive-project-banner img { display:block; width:100%; height:auto; }
+    .weatherlive-project-content { padding:28px; }
+    .weatherlive-project-content h3 { font-size:28px; margin:12px 0; }
+    .weatherlive-project-content p { line-height:1.8; }
+    .weatherlive-project-badge { display:inline-block; padding:7px 13px; border-radius:30px; background:rgba(34,197,246,.13); color:#38bdf8; font-size:12px; font-weight:700; }
+    .weatherlive-feature-list { display:grid; grid-template-columns:repeat(2,1fr); gap:13px; margin:22px 0; }
+    .weatherlive-feature-list div { display:flex; align-items:center; gap:9px; font-size:14px; }
+    .weatherlive-feature-list iconify-icon { color:#38bdf8; font-size:19px; }
+    .weatherlive-gallery { display:block; width:100%; height:auto; margin-top:14px; border-radius:14px; }
+    .weatherlive-built-with { margin-top:20px; padding:14px 16px; border-left:3px solid #38bdf8; border-radius:8px; background:rgba(56,189,248,.08); font-size:14px; }
+    @media(max-width:600px) {
+      .weatherlive-project-content { padding:20px; }
+      .weatherlive-feature-list { grid-template-columns:1fr; }
+    }
+
   </style>
 </head>
 
@@ -668,6 +691,40 @@
 
         </div>
 
+      </article>
+
+      <!-- WEATHERLIVE PROJECT — placed directly below POS with AI -->
+      <article class="weatherlive-project-card reveal">
+        <div class="weatherlive-project-banner">
+          <img src="weatherlive-banner.svg" alt="WeatherLive — Live Weather, Forecast, Maps and Radar banner">
+        </div>
+        <div class="weatherlive-project-content">
+          <span class="weatherlive-project-badge">WEATHER APPLICATION</span>
+          <h3>WeatherLive</h3>
+          <p>
+            WeatherLive is a feature-rich weather application that provides current weather conditions,
+            hourly and 7-day forecasts, interactive weather maps and live radar. It also presents air
+            quality information, sunrise and sunset times, historical observations, and weather alerts
+            in a clean, user-friendly interface.
+          </p>
+          <h4 class="pos-gallery-title">Key Features</h4>
+          <div class="weatherlive-feature-list">
+            <div><iconify-icon icon="ph:check-circle-fill"></iconify-icon> Live Weather Conditions</div>
+            <div><iconify-icon icon="ph:check-circle-fill"></iconify-icon> Hourly &amp; 7-Day Forecast</div>
+            <div><iconify-icon icon="ph:check-circle-fill"></iconify-icon> Weather Maps &amp; Live Radar</div>
+            <div><iconify-icon icon="ph:check-circle-fill"></iconify-icon> Air Quality Monitoring</div>
+            <div><iconify-icon icon="ph:check-circle-fill"></iconify-icon> Sunrise &amp; Sunset Details</div>
+            <div><iconify-icon icon="ph:check-circle-fill"></iconify-icon> Weather Alerts &amp; History</div>
+            <div><iconify-icon icon="ph:check-circle-fill"></iconify-icon> Customizable Units &amp; Themes</div>
+            <div><iconify-icon icon="ph:check-circle-fill"></iconify-icon> Location-Based Weather</div>
+          </div>
+          <h4 class="pos-gallery-title">Application Screenshots</h4>
+          <p>Preview the WeatherLive application interface.</p>
+          <img class="weatherlive-gallery" src="weatherlive-screenshots.svg" alt="Five WeatherLive app screenshots showing settings, maps, current weather, forecast and air quality">
+          <div class="weatherlive-built-with">
+            <strong>Development:</strong> Built with the assistance of <strong>ChatGPT + Google AI Studio</strong>.
+          </div>
+        </div>
       </article>
 
     </section>
