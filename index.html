@@ -1,146 +1,829 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f4f7fb">
-  <title>Kaveesha Mesith | My Portfolio</title>
+  <meta name="theme-color" content="#080b18">
+  <title>Kaveesha Mesith | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+
+  <style>
+    /* POS WITH AI PROJECT */
+    .pos-project-card {
+      max-width: 900px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 22px;
+      border: 1px solid rgba(128,128,128,.2);
+      background: var(--card-bg, rgba(128,128,128,.06));
+    }
+
+    .pos-project-banner {
+      width: 100%;
+      height: 300px;
+      overflow: hidden;
+      background: linear-gradient(135deg,#101a36,#263d75,#6549a9);
+    }
+
+    .pos-project-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pos-project-content {
+      padding: 28px;
+    }
+
+    .pos-project-content h3 {
+      font-size: 28px;
+      margin: 12px 0;
+    }
+
+    .pos-project-content p {
+      line-height: 1.8;
+    }
+
+    .pos-project-badge {
+      display: inline-block;
+      padding: 7px 13px;
+      border-radius: 30px;
+      background: rgba(99,102,241,.13);
+      color: #818cf8;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pos-feature-list {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 13px;
+      margin: 22px 0;
+    }
+
+    .pos-feature-list div {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14px;
+    }
+
+    .pos-feature-list iconify-icon {
+      color: #22c55e;
+      font-size: 19px;
+    }
+
+    .pos-gallery {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .pos-gallery a {
+      display: block;
+      overflow: hidden;
+      border-radius: 12px;
+      aspect-ratio: 4/3;
+      background: rgba(128,128,128,.1);
+    }
+
+    .pos-gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .3s ease;
+    }
+
+    .pos-gallery a:hover img {
+      transform: scale(1.07);
+    }
+
+    .pos-action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .pos-download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 21px;
+      border-radius: 10px;
+      background: linear-gradient(135deg,#635bff,#9747ff);
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+      transition: .3s;
+    }
+
+    .pos-download-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(99,91,255,.3);
+    }
+
+    .pos-gallery-title {
+      margin-top: 28px;
+      margin-bottom: 12px;
+      font-size: 17px;
+    }
+
+    @media(max-width:600px) {
+      .pos-project-banner {
+        height: 190px;
+      }
+
+      .pos-project-content {
+        padding: 20px;
+      }
+
+      .pos-feature-list {
+        grid-template-columns: 1fr;
+      }
+
+      .pos-gallery {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .pos-action-buttons {
+        flex-direction: column;
+      }
+
+      .pos-action-buttons a {
+        width: 100%;
+        box-sizing: border-box;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <header class="header">
-    <a class="logo" href="#home">Kaveesha<span>.</span></a>
-    <button class="menu-button" id="menu-button" aria-label="Open menu">☰</button>
-    <nav id="nav">
+
+  <div class="page-glow glow-one"></div>
+  <div class="page-glow glow-two"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+
+    <a class="brand" href="#home">
+      Kaveesha Mesith<span>.</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#home">Home</a>
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#skills">Skills</a>
+      <a class="nav-link" href="#projects">Projects</a>
+      <a class="nav-link" href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme">
+        <iconify-icon icon="ph:sun-bold"></iconify-icon>
+      </button>
+
+      <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <iconify-icon icon="ph:list-bold"></iconify-icon>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav">
       <a href="#home">Home</a>
       <a href="#about">About</a>
-      <a href="#education">Education</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </nav>
+
   </header>
 
   <main>
+
+    <!-- HOME SECTION -->
     <section class="hero section" id="home">
-      <div class="hero-text">
-        <p class="small-title">HELLO! WELCOME TO MY PORTFOLIO</p>
-        <h1>I'm <span>Kaveesha Mesith</span></h1>
-        <h2>University Student | IT Learner</h2>
-        <p>I am an undergraduate student at the University of Vavuniya. I like learning new things about computers, software and design.</p>
-        <div class="buttons">
-          <a class="button primary" href="#projects">My Projects</a>
-          <a class="button light-button" href="https://drive.google.com/file/d/1DRVDpTnM6orcPxnlEU8qB_gztfKl5w5m/view?usp=sharing" target="_blank" rel="noreferrer">View My CV</a>
+
+      <div class="hero-copy reveal">
+
+        <p class="eyebrow">
+          <span class="status-dot"></span>
+          HELLO, WORLD! I'M
+        </p>
+
+        <h1>
+          KAVEESHA <span class="gradient-text">MESITH</span>
+        </h1>
+
+        <h2>
+          UI/UX Designer & <span class="outline-text">Developer</span>
+        </h2>
+
+        <p class="hero-description">
+          An undergraduate at the University of Vavuniya, passionate about
+          exploring UI/UX design, graphic design, software development,
+          and cybersecurity. Enthusiastic about creating innovative
+          digital experiences, designing creative solutions, and developing
+          secure, user-friendly applications while continuously learning
+          and improving technical skills.
+        </p>
+
+        <div class="hero-buttons">
+
+          <a class="btn btn-primary" href="#projects">
+            Explore My Work
+            <iconify-icon icon="ph:arrow-up-right-bold"></iconify-icon>
+          </a>
+
+          <a class="btn btn-glass"
+             href="https://drive.google.com/file/d/1DRVDpTnM6orcPxnlEU8qB_gztfKl5w5m/view?usp=sharing"
+             target="_blank">
+            <iconify-icon icon="ph:download-simple-bold"></iconify-icon>
+            Download CV
+          </a>
+
+          <a class="btn btn-quiet" href="#contact">
+            Contact Me
+          </a>
+
         </div>
-      </div>
-      <div class="photo-box">
-        <img src="123.jpeg" alt="Kaveesha Mesith">
-      </div>
-    </section>
 
-    <section class="section" id="about">
-      <div class="section-title">
-        <p class="small-title">ABOUT ME</p>
-        <h2>About Me</h2>
       </div>
-      <div class="simple-card">
-        <p>My name is Kaveesha Mesith. I am a student at the University of Vavuniya. I am interested in programming, cybersecurity and UI/UX design.</p>
-        <p>I enjoy making small software projects and learning new skills. My goal is to become a good IT professional and improve my knowledge every day.</p>
-      </div>
-    </section>
 
-    <section class="section" id="education">
-      <div class="section-title">
-        <p class="small-title">MY STUDIES</p>
-        <h2>Education</h2>
-      </div>
-      <div class="simple-card">
-        <h3>University of Vavuniya</h3>
-        <p>Undergraduate Student</p>
-        <p>I am learning computing, programming, software development and other IT subjects.</p>
-      </div>
-    </section>
+      <div class="hero-visual reveal">
 
-    <section class="section" id="skills">
-      <div class="section-title">
-        <p class="small-title">WHAT I KNOW</p>
-        <h2>My Skills</h2>
-      </div>
-      <div class="skill-list">
-        <span>C</span><span>C++</span><span>C#</span><span>Java</span>
-        <span>HTML</span><span>CSS</span><span>JavaScript</span>
-        <span>SQL</span><span>Figma</span><span>Git &amp; GitHub</span>
-      </div>
-      <div class="simple-card soft-skills">
-        <h3>Other Skills</h3>
-        <p>Problem Solving · Team Work · Communication · Time Management · Quick Learning</p>
-      </div>
-    </section>
+        <div class="orbit orbit-a"></div>
+        <div class="orbit orbit-b"></div>
 
-    <section class="section" id="projects">
-      <div class="section-title">
-        <p class="small-title">MY WORK</p>
-        <h2>My Project</h2>
-        <p class="section-note">A project I have worked on.</p>
-      </div>
-      <article class="project-card">
-        <img class="project-main-image" src="POS with AI_ Smart Retail Management.png" alt="POS with AI application">
-        <div class="project-content">
-          <span class="tag">ANDROID APPLICATION</span>
-          <h3>POS with AI</h3>
-          <p>This app helps a shop to manage sales, products, stock and customer credit details. It also helps to view business reports.</p>
-          <h4>Main Features</h4>
-          <ul>
-            <li>Sales and billing</li>
-            <li>Product and stock management</li>
-            <li>Customer credit details</li>
-            <li>Daily profit reports</li>
-            <li>Google Drive backup</li>
-          </ul>
-          <h4>App Screenshots</h4>
-          <div class="gallery">
-            <a href="1 (8).png" target="_blank"><img src="1 (8).png" alt="App screenshot 1"></a>
-            <a href="1 (1).png" target="_blank"><img src="1 (1).png" alt="App screenshot 2"></a>
-            <a href="1 (3).png" target="_blank"><img src="1 (3).png" alt="App screenshot 3"></a>
-            <a href="1 (4).png" target="_blank"><img src="1 (4).png" alt="App screenshot 4"></a>
-            <a href="1 (5).png" target="_blank"><img src="1 (5).png" alt="App screenshot 5"></a>
-            <a href="1 (7).png" target="_blank"><img src="1 (7).png" alt="App screenshot 6"></a>
+        <div class="profile-card tilt-card">
+
+          <div class="profile-top">
+            <span>PORTFOLIO / 2026</span>
+            <span class="live-dot"></span>
           </div>
-          <a class="button primary project-download" href="https://drive.google.com/file/d/1lwMDv-fBLNHD52xuF2aieZGXZIeYg9oL/view?usp=sharing" target="_blank" rel="noreferrer">View Project File</a>
+
+          <img src="123.jpeg"
+               alt="Kaveesha Mesith profile photo"
+               class="profile-photo">
+
+          <div class="profile-caption">
+            <span>CREATIVE MIND</span>
+            <strong>Building a secure digital future.</strong>
+          </div>
+
         </div>
+
+        <div class="float-chip chip-code">
+          <iconify-icon icon="ph:code-bold"></iconify-icon>
+          Developer
+        </div>
+
+        <div class="float-chip chip-shield">
+          <iconify-icon icon="ph:shield-check-bold"></iconify-icon>
+          Cybersecurity
+        </div>
+
+        <div class="hero-star star-one">✳</div>
+        <div class="hero-star star-two">✦</div>
+
+      </div>
+
+      <a class="scroll-cue" href="#about">
+        <span></span>
+        SCROLL TO EXPLORE
+      </a>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="section about-section" id="about">
+
+      <div class="section-heading reveal">
+
+        <p class="eyebrow">A LITTLE INTRODUCTION</p>
+
+        <h2>
+          About <span class="gradient-text">Me</span>
+        </h2>
+
+        <p>
+          Curious by nature. Creative by choice. Secure by design.
+        </p>
+
+      </div>
+
+      <div class="about-layout">
+
+        <div class="about-text glass-panel reveal">
+
+          <div class="panel-icon">
+            <iconify-icon icon="ph:user-focus-bold"></iconify-icon>
+          </div>
+
+          <h3>Who I Am</h3>
+
+          <p>
+            Hi, I'm Kaveesha Mesith, an undergraduate at the University
+            of Vavuniya with a strong passion for technology, creativity,
+            and innovation. I am enthusiastic about UI/UX design,
+            graphic design, software development, and cybersecurity.
+            With programming knowledge in C, C++, C#, and Java,
+            I enjoy creating creative designs, developing user-friendly
+            applications, and exploring modern security concepts.
+            I am always eager to learn new technologies, improve my
+            skills, and turn innovative ideas into meaningful digital solutions.
+          </p>
+
+        </div>
+
+        <div class="stats-grid">
+
+          <article class="stat-card reveal">
+            <span class="stat-icon">
+              <iconify-icon icon="ph:graduation-cap-bold"></iconify-icon>
+            </span>
+            <strong>Student</strong>
+            <small>University of Vavuniya</small>
+          </article>
+
+          <article class="stat-card reveal">
+            <span class="stat-icon">
+              <iconify-icon icon="ph:shield-check-bold"></iconify-icon>
+            </span>
+            <strong>Security</strong>
+            <small>Cybersecurity Focus</small>
+          </article>
+
+          <article class="stat-card reveal">
+            <span class="stat-icon">
+              <iconify-icon icon="ph:terminal-window-bold"></iconify-icon>
+            </span>
+            <strong>Backend</strong>
+            <small>C#, Java, C, C++</small>
+          </article>
+
+          <article class="stat-card reveal">
+            <span class="stat-icon">
+              <iconify-icon icon="ph:figma-logo-bold"></iconify-icon>
+            </span>
+            <strong>Design</strong>
+            <small>Figma UI/UX</small>
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SKILLS SECTION -->
+    <section class="section" id="skills">
+
+      <div class="section-heading reveal">
+
+        <p class="eyebrow">WHAT I WORK WITH</p>
+
+        <h2>
+          My <span class="gradient-text">Skills</span>
+        </h2>
+
+        <p>
+          A blend of technical expertise and interpersonal abilities.
+        </p>
+
+      </div>
+
+      <h3 class="sub-heading reveal">
+        <iconify-icon icon="ph:code-bold"></iconify-icon>
+        Technical Skills
+      </h3>
+
+      <div class="skills-grid">
+
+        <article class="skill-card reveal">
+          <iconify-icon icon="logos:c-sharp"></iconify-icon>
+          <span>C# (.NET)</span>
+        </article>
+
+        <article class="skill-card reveal">
+          <iconify-icon icon="logos:java"></iconify-icon>
+          <span>Java</span>
+        </article>
+
+        <article class="skill-card reveal">
+          <iconify-icon icon="logos:c"></iconify-icon>
+          <span>C</span>
+        </article>
+
+        <article class="skill-card reveal">
+          <iconify-icon icon="logos:c-plusplus"></iconify-icon>
+          <span>C++</span>
+        </article>
+
+        <article class="skill-card reveal">
+          <iconify-icon icon="logos:html-5"></iconify-icon>
+          <span>HTML</span>
+        </article>
+
+        <article class="skill-card reveal">
+          <iconify-icon icon="logos:css-3"></iconify-icon>
+          <span>CSS</span>
+        </article>
+
+        <article class="skill-card reveal">
+          <iconify-icon icon="logos:javascript"></iconify-icon>
+          <span>JavaScript</span>
+        </article>
+
+        <article class="skill-card reveal">
+          <iconify-icon icon="logos:figma"></iconify-icon>
+          <span>Figma (UI/UX)</span>
+        </article>
+
+        <article class="skill-card reveal">
+          <iconify-icon icon="vscode-icons:file-type-sql"></iconify-icon>
+          <span>SQL &amp; ADO.NET</span>
+        </article>
+
+        <article class="skill-card reveal">
+          <iconify-icon icon="logos:git-icon"></iconify-icon>
+          <span>Git &amp; Version Control</span>
+        </article>
+
+      </div>
+
+      <h3 class="sub-heading soft-heading reveal">
+        <iconify-icon icon="ph:users-three-bold"></iconify-icon>
+        Soft Skills
+      </h3>
+
+      <div class="soft-grid">
+
+        <article class="soft-card reveal">
+          <iconify-icon icon="ph:lightbulb-bold"></iconify-icon>
+          <div>
+            <strong>Problem Solving</strong>
+            <p>Analyzing issues and finding effective solutions.</p>
+          </div>
+        </article>
+
+        <article class="soft-card reveal">
+          <iconify-icon icon="ph:brain-bold"></iconify-icon>
+          <div>
+            <strong>Analytical Thinking</strong>
+            <p>Breaking down complex cybersecurity threats.</p>
+          </div>
+        </article>
+
+        <article class="soft-card reveal">
+          <iconify-icon icon="ph:users-three-bold"></iconify-icon>
+          <div>
+            <strong>Team Collaboration</strong>
+            <p>Working effectively in group environments.</p>
+          </div>
+        </article>
+
+        <article class="soft-card reveal">
+          <iconify-icon icon="ph:chats-circle-bold"></iconify-icon>
+          <div>
+            <strong>Communication</strong>
+            <p>Clear expression of technical concepts.</p>
+          </div>
+        </article>
+
+        <article class="soft-card reveal">
+          <iconify-icon icon="ph:arrows-clockwise-bold"></iconify-icon>
+          <div>
+            <strong>Adaptability</strong>
+            <p>Quick to learn new technologies and methods.</p>
+          </div>
+        </article>
+
+        <article class="soft-card reveal">
+          <iconify-icon icon="ph:clock-bold"></iconify-icon>
+          <div>
+            <strong>Time Management</strong>
+            <p>Meeting deadlines and organizing tasks efficiently.</p>
+          </div>
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- PROJECTS SECTION: POS WITH AI ONLY -->
+    <section class="section projects-section" id="projects">
+
+      <div class="section-heading reveal">
+
+        <p class="eyebrow">MY FEATURED WORK</p>
+
+        <h2>
+          My <span class="gradient-text">Project</span>
+        </h2>
+
+        <p>
+          A software application designed and developed by me.
+        </p>
+
+      </div>
+
+      <article class="pos-project-card reveal">
+
+        <!-- Main Project Image -->
+        <div class="pos-project-banner">
+
+          <img src="POS with AI_ Smart Retail Management.png"
+               alt="POS with AI application preview"
+               onerror="this.style.display='none'">
+
+        </div>
+
+        <div class="pos-project-content">
+
+          <span class="pos-project-badge">
+            ANDROID APPLICATION
+          </span>
+
+          <h3>POS with AI</h3>
+
+          <p>
+            POS with AI is a Point of Sale and Business Management
+            application designed to simplify daily business operations.
+            It helps manage sales, products, stock, customer credit
+            records, and business reports through a user-friendly
+            interface.
+          </p>
+
+          <h4 class="pos-gallery-title">Key Features</h4>
+
+          <div class="pos-feature-list">
+
+            <div>
+              <iconify-icon icon="ph:check-circle-fill"></iconify-icon>
+              Sales & Billing Management
+            </div>
+
+            <div>
+              <iconify-icon icon="ph:check-circle-fill"></iconify-icon>
+              Product & Stock Management
+            </div>
+
+            <div>
+              <iconify-icon icon="ph:check-circle-fill"></iconify-icon>
+              Customer Credit Management
+            </div>
+
+            <div>
+              <iconify-icon icon="ph:check-circle-fill"></iconify-icon>
+              Daily Profit Reports
+            </div>
+
+            <div>
+              <iconify-icon icon="ph:check-circle-fill"></iconify-icon>
+              Google Drive Backup
+            </div>
+
+            <div>
+              <iconify-icon icon="ph:check-circle-fill"></iconify-icon>
+              Business Data Management
+            </div>
+
+          </div>
+
+          <h4 class="pos-gallery-title">
+            Application Screenshots
+          </h4>
+
+          <p>
+            Explore the user interface of POS with AI.
+            Click on an image to view it in full size.
+          </p>
+
+          <!-- SCREENSHOT GALLERY -->
+          <div class="pos-gallery">
+
+            <a href="1 (8).png" target="_blank">
+              <img src="1 (8).png"
+                   alt="POS with AI screenshot 1"
+                   loading="lazy">
+            </a>
+
+            <a href="1 (1).png" target="_blank">
+              <img src="1 (1).png"
+                   alt="POS with AI screenshot 2"
+                   loading="lazy">
+            </a>
+
+            <a href="1 (3).png" target="_blank">
+              <img src="1 (3).png"
+                   alt="POS with AI screenshot 3"
+                   loading="lazy">
+            </a>
+
+            <a href="1 (4).png" target="_blank">
+              <img src="1 (4).png"
+                   alt="POS with AI screenshot 4"
+                   loading="lazy">
+            </a>
+
+            <a href="1 (5).png" target="_blank">
+              <img src="1 (5).png"
+                   alt="POS with AI screenshot 5"
+                   loading="lazy">
+            </a>
+
+            <a href="1 (7).png" target="_blank">
+              <img src="1 (7).png"
+                   alt="POS with AI screenshot 6"
+                   loading="lazy">
+            </a>
+
+          </div>
+
+          <!-- PROJECT DOWNLOAD BUTTON -->
+          <div class="pos-action-buttons">
+
+            <a class="pos-download-btn"
+               href="https://drive.google.com/file/d/1lwMDv-fBLNHD52xuF2aieZGXZIeYg9oL/view?usp=sharing"
+               download>
+
+              <iconify-icon icon="ph:download-simple-bold"></iconify-icon>
+
+              Download Project File
+
+            </a>
+
+          </div>
+
+        </div>
+
       </article>
-      <p class="project-note">More projects will be added when they are ready.</p>
+
     </section>
 
-    <section class="section" id="experience">
-      <div class="section-title">
-        <p class="small-title">MY LEARNING</p>
-        <h2>Experience &amp; Activities</h2>
+
+    <!-- CONTACT SECTION -->
+    <section class="section contact-section" id="contact">
+
+      <div class="section-heading reveal">
+
+        <p class="eyebrow">LET'S CONNECT</p>
+
+        <h2>
+          Get In <span class="gradient-text">Touch</span>
+        </h2>
+
+        <p>
+          Have a project in mind or want to collaborate?
+          Send me a message.
+        </p>
+
       </div>
-      <div class="simple-card">
-        <h3>Personal Software Projects</h3>
-        <p>I practise programming and software design by working on my own projects. I use these projects to improve my coding, problem-solving and design skills.</p>
+
+      <div class="contact-layout">
+
+        <div class="contact-info reveal">
+
+          <a class="contact-item" href="mailto:kaveeshamesith@gmail.com">
+
+            <span>
+              <iconify-icon icon="ph:envelope-simple-bold"></iconify-icon>
+            </span>
+
+            <div>
+              <small>EMAIL ME</small>
+              <strong>kaveeshamesith@gmail.com</strong>
+            </div>
+
+          </a>
+
+          <div class="contact-item">
+
+            <span>
+              <iconify-icon icon="ph:map-pin-bold"></iconify-icon>
+            </span>
+
+            <div>
+              <small>LOCATION</small>
+              <strong>Kirindiwela, Sri Lanka</strong>
+            </div>
+
+          </div>
+
+          <a class="contact-item" href="tel:+94771418742">
+
+            <span>
+              <iconify-icon icon="ph:phone-call-bold"></iconify-icon>
+            </span>
+
+            <div>
+              <small>CALL ME</small>
+              <strong>+94 77 141 8742</strong>
+            </div>
+
+          </a>
+
+          <div class="contact-social">
+
+            <a href="YOUR_GITHUB_LINK"
+               target="_blank"
+               rel="noreferrer">
+              <iconify-icon icon="mdi:github"></iconify-icon>
+            </a>
+
+            <a href="YOUR_LINKEDIN_LINK"
+               target="_blank"
+               rel="noreferrer">
+              <iconify-icon icon="mdi:linkedin"></iconify-icon>
+            </a>
+
+          </div>
+
+        </div>
+
+        <form class="contact-form glass-panel reveal"
+              action="https://formspree.io/f/YOUR_FORM_ID"
+              method="POST">
+
+          <div class="form-row">
+
+            <label>
+              Your Name
+              <input type="text"
+                     name="name"
+                     placeholder="Enter your name"
+                     required>
+            </label>
+
+            <label>
+              Your Email
+              <input type="email"
+                     name="email"
+                     placeholder="name@example.com"
+                     required>
+            </label>
+
+          </div>
+
+          <label>
+            Your Message
+            <textarea name="message"
+                      rows="5"
+                      placeholder="Tell me about your idea..."
+                      required></textarea>
+          </label>
+
+          <button class="btn btn-primary submit-btn" type="submit">
+            Send Message
+            <iconify-icon icon="ph:paper-plane-tilt-bold"></iconify-icon>
+          </button>
+
+        </form>
+
       </div>
+
     </section>
 
-    <section class="section" id="contact">
-      <div class="section-title">
-        <p class="small-title">GET IN TOUCH</p>
-        <h2>Contact Me</h2>
-        <p class="section-note">You can contact me using the links below.</p>
-      </div>
-      <div class="contact-card">
-        <p><strong>Email:</strong> <a href="mailto:kaveeshamesith@gmail.com">kaveeshamesith@gmail.com</a></p>
-        <p><strong>GitHub:</strong> <a href="https://github.com/kaveeshamesith1" target="_blank" rel="noreferrer">github.com/kaveeshamesith1</a></p>
-      </div>
-    </section>
   </main>
 
-  <footer>
-    <p>© <span id="year"></span> Kaveesha Mesith. Thank you for visiting!</p>
-    <a href="#home">Back to top ↑</a>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <a class="brand" href="#home">
+      KM<span>.</span>
+    </a>
+
+    <p>
+      © <span id="year"></span> Kaveesha Mesith. All rights reserved.
+    </p>
+
+    <a href="#home" class="back-top">
+      Back to top ↑
+    </a>
+
   </footer>
+
+
+  <!-- JAVASCRIPT -->
   <script src="script.js"></script>
+
+  <script>
+    // Automatically update copyright year
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
 </body>
 </html>
