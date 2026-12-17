@@ -164,26 +164,141 @@
       }
     }
 
-    /* WEATHERLIVE PROJECT — scoped styles only */
-    .weatherlive-project-card {
-      max-width: 900px; margin: 32px auto 0; overflow: hidden;
-      border-radius: 22px; border: 1px solid rgba(128,128,128,.2);
-      background: var(--card-bg, rgba(128,128,128,.06));
+    /* ADDITIONAL PROJECT SHOWCASE CARDS */
+    .extra-projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 32px;
     }
-    .weatherlive-project-banner { width:100%; overflow:hidden; background:#0b1b35; }
-    .weatherlive-project-banner img { display:block; width:100%; height:auto; }
-    .weatherlive-project-content { padding:28px; }
-    .weatherlive-project-content h3 { font-size:28px; margin:12px 0; }
-    .weatherlive-project-content p { line-height:1.8; }
-    .weatherlive-project-badge { display:inline-block; padding:7px 13px; border-radius:30px; background:rgba(34,197,246,.13); color:#38bdf8; font-size:12px; font-weight:700; }
-    .weatherlive-feature-list { display:grid; grid-template-columns:repeat(2,1fr); gap:13px; margin:22px 0; }
-    .weatherlive-feature-list div { display:flex; align-items:center; gap:9px; font-size:14px; }
-    .weatherlive-feature-list iconify-icon { color:#38bdf8; font-size:19px; }
-    .weatherlive-gallery { display:block; width:100%; height:auto; margin-top:14px; border-radius:14px; }
-    .weatherlive-built-with { margin-top:20px; padding:14px 16px; border-left:3px solid #38bdf8; border-radius:8px; background:rgba(56,189,248,.08); font-size:14px; }
+
+    .extra-project-card {
+      overflow: hidden;
+      border-radius: 22px;
+      border: 1px solid rgba(128,128,128,.2);
+      background: var(--card-bg, rgba(128,128,128,.06));
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      transition: transform .3s ease, border-color .3s ease;
+    }
+
+    .extra-project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(99,91,255,.55);
+    }
+
+    .extra-project-image {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: linear-gradient(135deg,#101a36,#263d75,#6549a9);
+    }
+
+    .extra-project-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+
+    .extra-project-card:hover .extra-project-image img {
+      transform: scale(1.045);
+    }
+
+    .extra-project-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 25px;
+    }
+
+    .extra-project-category {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: #22c55e;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .extra-project-content h3 {
+      margin: 0 0 14px;
+      font-size: 24px;
+      line-height: 1.3;
+    }
+
+    .extra-project-content p {
+      margin: 0;
+      line-height: 1.8;
+    }
+
+    .extra-project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: auto;
+      padding-top: 25px;
+    }
+
+    .extra-project-tags span {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 14px;
+      border: 1px solid rgba(128,128,128,.2);
+      border-radius: 30px;
+      background: rgba(128,128,128,.08);
+      color: var(--text-color, inherit);
+      font-size: 12px;
+    }
+
+    .extra-project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .extra-project-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 17px;
+      border-radius: 10px;
+      background: linear-gradient(135deg,#635bff,#9747ff);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: .3s ease;
+    }
+
+    .extra-project-download:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(99,91,255,.3);
+    }
+
+    @media(max-width:900px) {
+      .extra-projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media(max-width:600px) {
-      .weatherlive-project-content { padding:20px; }
-      .weatherlive-feature-list { grid-template-columns:1fr; }
+      .extra-projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .extra-project-content {
+        padding: 21px;
+      }
+
+      .extra-project-content h3 {
+        font-size: 22px;
+      }
     }
 
   </style>
@@ -693,39 +808,93 @@
 
       </article>
 
-      <!-- WEATHERLIVE PROJECT — placed directly below POS with AI -->
-      <article class="weatherlive-project-card reveal">
-        <div class="weatherlive-project-banner">
-          <img src="weatherlive-banner.svg" alt="WeatherLive — Live Weather, Forecast, Maps and Radar banner">
-        </div>
-        <div class="weatherlive-project-content">
-          <span class="weatherlive-project-badge">WEATHER APPLICATION</span>
-          <h3>WeatherLive</h3>
-          <p>
-            WeatherLive is a feature-rich weather application that provides current weather conditions,
-            hourly and 7-day forecasts, interactive weather maps and live radar. It also presents air
-            quality information, sunrise and sunset times, historical observations, and weather alerts
-            in a clean, user-friendly interface.
-          </p>
-          <h4 class="pos-gallery-title">Key Features</h4>
-          <div class="weatherlive-feature-list">
-            <div><iconify-icon icon="ph:check-circle-fill"></iconify-icon> Live Weather Conditions</div>
-            <div><iconify-icon icon="ph:check-circle-fill"></iconify-icon> Hourly &amp; 7-Day Forecast</div>
-            <div><iconify-icon icon="ph:check-circle-fill"></iconify-icon> Weather Maps &amp; Live Radar</div>
-            <div><iconify-icon icon="ph:check-circle-fill"></iconify-icon> Air Quality Monitoring</div>
-            <div><iconify-icon icon="ph:check-circle-fill"></iconify-icon> Sunrise &amp; Sunset Details</div>
-            <div><iconify-icon icon="ph:check-circle-fill"></iconify-icon> Weather Alerts &amp; History</div>
-            <div><iconify-icon icon="ph:check-circle-fill"></iconify-icon> Customizable Units &amp; Themes</div>
-            <div><iconify-icon icon="ph:check-circle-fill"></iconify-icon> Location-Based Weather</div>
+      <!-- ADDITIONAL PROJECTS -->
+      <div class="extra-projects-grid">
+
+        <!-- ELECTRICAL SHOP SYSTEM -->
+        <article class="extra-project-card reveal">
+          <div class="extra-project-image">
+            <img src="Electrical Shop System Showcase.png"
+                 alt="Electrical Shop System desktop application showcase"
+                 loading="lazy">
           </div>
-          <h4 class="pos-gallery-title">Application Screenshots</h4>
-          <p>Preview the WeatherLive application interface.</p>
-          <img class="weatherlive-gallery" src="weatherlive-screenshots.svg" alt="Five WeatherLive app screenshots showing settings, maps, current weather, forecast and air quality">
-          <div class="weatherlive-built-with">
-            <strong>Development:</strong> Built with the assistance of <strong>ChatGPT + Google AI Studio</strong>.
+
+          <div class="extra-project-content">
+            <span class="extra-project-category">Desktop Application</span>
+            <h3>Electrical Shop System</h3>
+            <p>
+              A management system built with C# Windows Forms and SQL
+              backend integration for CRUD operations. It helps manage
+              products, customers, sales, billing, and business records.
+            </p>
+
+            <div class="extra-project-tags">
+              <span>C#</span>
+              <span>SQL</span>
+              <span>Windows Forms</span>
+            </div>
+
+            <div class="extra-project-actions">
+              <a class="extra-project-download"
+                 href="https://drive.google.com/uc?export=download&amp;id=1BBbsdXOJU6HCmCk2dYqRAPCeI6d0y6qB"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                <iconify-icon icon="ph:download-simple-bold"></iconify-icon>
+                Download Project PDF
+              </a>
+            </div>
           </div>
-        </div>
-      </article>
+        </article>
+
+        <!-- ATM SYSTEM SIMULATOR -->
+        <article class="extra-project-card reveal">
+          <div class="extra-project-image">
+            <img src="Neon ATM System Simulator.png"
+                 alt="ATM System Simulator project showcase"
+                 loading="lazy">
+          </div>
+
+          <div class="extra-project-content">
+            <span class="extra-project-category">System Programming</span>
+            <h3>ATM System Simulator</h3>
+            <p>
+              A C-based ATM logic simulator utilizing parent-child
+              process communication through OS pipes and dynamic
+              bill generation.
+            </p>
+
+            <div class="extra-project-tags">
+              <span>C Programming</span>
+              <span>OS Pipes</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- BIT BYTE BURGER APP UI -->
+        <article class="extra-project-card reveal">
+          <div class="extra-project-image">
+            <img src="Bit Byte Burger App Showcase.png"
+                 alt="Bit Byte Burger mobile application UI showcase"
+                 loading="lazy">
+          </div>
+
+          <div class="extra-project-content">
+            <span class="extra-project-category">Mobile App Prototype</span>
+            <h3>Bit Byte Burger App UI</h3>
+            <p>
+              A modern mobile fast-food application UI/UX prototype
+              created with Figma, featuring interactive transitions
+              and organized grid layouts.
+            </p>
+
+            <div class="extra-project-tags">
+              <span>Figma</span>
+              <span>UI/UX</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
 
     </section>
 
